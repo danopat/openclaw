@@ -27,6 +27,7 @@ const srv = http.createServer((req, res) => {
     const ctx = await browser.newContext(Object.assign({}, dev, { deviceScaleFactor: 1, locale: 'cs-CZ' }));
     const page = await ctx.newPage();
     if (process.env.THEME) await page.addInitScript((t) => { window.__theme = t; }, process.env.THEME);
+    if (process.env.STRICT) await page.addInitScript(() => { window.__strict = true; });
     const errors = [];
     page.on('pageerror', (e) => errors.push(e.message));
     page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
@@ -51,7 +52,8 @@ const srv = http.createServer((req, res) => {
         for (let k = 0; k < 300; k++) {
           if (await page.$('.result')) break;
           const st = await page.evaluate(() => {
-            const vis = (el) => { const r = el.getBoundingClientRect(); return r.width > 0 && r.top >= -1 && r.bottom <= innerHeight + 1; };
+            const footTop = window.__strict && document.querySelector('.play-foot') ? document.querySelector('.play-foot').getBoundingClientRect().top : innerHeight;
+            const vis = (el) => { const r = el.getBoundingClientRect(); const lim = el.closest('.play-stage') ? Math.min(innerHeight, footTop) : innerHeight; return r.width > 0 && r.top >= -1 && r.bottom <= lim + 1; };
             const inScroller = (el) => !!el.closest('.offers-wrap, .guess, .ftree' + (window.__big ? ', .podnos .pick-grid, .karty .mtab' : ''));
             const controls = Array.from(document.querySelectorAll('.play button')).filter((b) => !b.disabled && b.offsetParent);
             const hidden = controls.filter((b) => !vis(b) && !inScroller(b)).map((b) => b.textContent.trim().slice(0, 20));
@@ -80,6 +82,8 @@ const srv = http.createServer((req, res) => {
             if (vessel) return { key: 'vessel', hidden: hidden, kind: 'vessel', overflowX: document.documentElement.scrollWidth > innerWidth + 1 };
             const soup = document.querySelector('.soup-l:not([disabled]):not(.is-gone)') && !document.querySelector('.soup-pick') ? 'soup' : null;
             if (jar || soup) return { key: (ask ? ask.dataset.ask : '') + (soup ? 'soup' : ''), hidden: hidden, kind: jar || soup, overflowX: document.documentElement.scrollWidth > innerWidth + 1 };
+            const words = document.querySelector('.kruh:not(.is-done)') ? 'kruh' : document.querySelector('.sloupce:not(.is-done)') ? 'sloupce' : null;
+            if (words) return { key: words, hidden: hidden, kind: words, overflowX: document.documentElement.scrollWidth > innerWidth + 1 };
             const town = document.querySelector('.trasa[data-ask="tap"] .town:not(.is-locked) .town-cell.is-place') ? 'town' : document.querySelector('.trasa[data-ask="build"] .town:not(.is-locked)') ? 'build' : null;
             return { key: key, hidden: hidden, kind: town ? town : choice ? 'choice' : kp && !document.querySelector('.pyr') ? 'kp' : num ? 'num' : pyr ? 'pyr' : pick || sumy || (prim ? 'next' : nxt && !document.querySelector('.pyr') ? 'next' : 'wait'), overflowX: document.documentElement.scrollWidth > innerWidth + 1 };
           });
@@ -142,6 +146,27 @@ const srv = http.createServer((req, res) => {
               await page.locator('.soup-l').nth(i).click();
             }
             await page.waitForTimeout(150);
+          } else if (st.kind === 'kruh') {
+            const w = await page.evaluate(() => { const b = document.querySelector('.kruh'); const got = (b.dataset.found || '').split(' '); return b.dataset.sol.split(' ').find((x) => got.indexOf(x) === -1); });
+            for (const ch of w) {
+              const i = await page.$$eval('.kr-tile', (els, c) => els.findIndex((e) => !e.classList.contains('is-used') && e.dataset.ch === c), ch);
+              await page.locator('.kr-tile').nth(i).click();
+            }
+            await page.locator('.kr-actions .btn-primary').click();
+            await page.waitForTimeout(80);
+          } else if (st.kind === 'sloupce') {
+            const plan = await page.evaluate(() => {
+              const got = (document.querySelector('.sloupce').dataset.found || '').split(' ');
+              const w = document.querySelector('.sl-board').dataset.sol.split(' ').find((x) => got.indexOf(x) === -1);
+              return Array.from(document.querySelectorAll('.sl-col')).map((c, i) => { const L = c.dataset.letters; return (L.indexOf(w[i]) - +c.dataset.off + L.length) % L.length; });
+            });
+            const arrows = await page.$('.sl-move');
+            for (let i = 0; i < 5; i++) for (let t = 0; t < plan[i]; t++) {
+              if (await page.$('.sloupce.is-done')) break;
+              if (arrows) await page.locator('.sl-move[data-col="' + i + '"][data-dir="up"]').click();
+              else await page.locator('.sl-col').nth(i).locator('.sl-cell').nth(2).click(); // písmeno pod rámečkem (tři řádky)
+            }
+            await page.waitForTimeout(80);
           } else if (st.kind === 'town') await page.locator('.town:not(.is-locked) .town-cell.is-place').first().click();
           else if (st.kind === 'build') {
             const plan = await page.evaluate(() => {

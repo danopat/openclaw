@@ -245,8 +245,8 @@ game(id='SL-05', name='Slovní kruh', domain='Slova', type='Nová minihra', prio
      rel='Nová', insp=['61/6 Slovní kruh'],
      trains='Slovní zásobu a pohotovost.',
      how=['Písmena v kruhu. Klepáním skládat slova, cílem je najít daný počet.'],
-     content='Pro každé zadání předpočítaný seznam platných slov. Velký slovník jen s ověřenou licencí.',
-     levels='Podle počtu písmen a cílového počtu slov.', score='Nalezená slova.', short='Cíl 5 slov.',
+     content='Slovník js/slova.js z Wikislovníku (kaikki.org) a četností wordfreq, obojí CC BY-SA 4.0: asi 5 400 běžných slov (cíle a nápovědy) a 9 400 dalších, která se jen uznají. Základy kruhu jsou běžná slova s dost podslovy, nevhodná slova se neuznají.',
+     levels='1) 5 písmen, 3 slova. 2) 6 písmen, 4 slova. 3) 6 písmen, 5 slov. 4) 7 písmen, 6 slov. 5) 7 písmen, 8 slov. Dvě kola.', score='Nalezená slova, odečet za nápovědu; zvlášť celé slovo z kruhu.', short='Jedno kolo, 6 písmen, cíl 5 slov.',
      caution='Frustrace, když hráč najde správné slovo, které v seznamu chybí. Předem říct, že platí jen základní tvary.')
 
 game(id='SL-06', name='Slovní cikcak', domain='Slova', type='Nová minihra', prio='P3', effort='M',
@@ -268,8 +268,8 @@ game(id='SL-08', name='Posuvné sloupce', domain='Slova', type='Nová minihra', 
      rel='Nová', insp=['61/7 Pět z pěti'],
      trains='Slovní zásobu a kombinování.',
      how=['Pět sloupců s písmeny. Tlačítky se posouvají nahoru a dolů, v rámečku vznikají slova.'],
-     content='Předpočítané sady se seznamem platných slov.', levels='Podle počtu hledaných slov.', score='Nalezená slova.',
-     short='Cíl 3 slova.', caution='Posun tlačítky, ne tažením.')
+     content='90 předpočítaných sad pěti sloupců (po 3, 4 nebo 5 písmenech) ze stejného slovníku; žádná sada nedovolí složit nevhodné slovo.', levels='1) 3 písmena ve sloupci, 4 slova. 2) 4 písmena, 5 slov. 3) 4 písmena, 6 slov. 4) 5 písmen, 7 slov. 5) 5 písmen, 8 slov.', score='Nalezená slova, odečet za nápovědu.',
+     short='Cíl 3 slova.', caution='Posun tlačítky, ne tažením. Klepnutí na písmeno ho posune do rámečku; na malé obrazovce jen tři řádky.')
 
 game(id='SL-09', name='Křížovka s tajenkou', domain='Slova', type='Nová minihra', prio='P3', effort='L',
      rel='Nová', insp=['95/R Křížovka'],
@@ -629,7 +629,7 @@ def insp_short(lst):
 
 # Hry z plánu, které už jsou v aplikaci (ID v plánu → id hry v kódu).
 BUILT = {'PL-01': 'retez', 'PL-03': 'vyhodne', 'RO-01': 'hadani', 'SL-04': 'rodina', 'PO-01': 'kulicka', 'PA-02': 'dvojice', 'PA-01': 'byt', 'SL-01': 'osmismerka', 'PL-02': 'sudoku',
-         'PA-07': 'podnos', 'PA-08': 'sumy', 'PL-14': 'pyramida', 'PL-13': 'trasa', 'PO-02': 'cisla', 'PA-04': 'mustek', 'PA-09': 'koliky', 'RO-03': 'stitky', 'SL-02': 'polevka', 'PL-04': 'terc', 'PL-05': 'balonky', 'PA-03': 'smajlici', 'RO-02': 'prelevani', 'PA-05': 'karty', 'PO-03': 'dilek', 'PL-17': 'pravidlo', 'PL-06': 'ulohy', 'PL-07': 'kostky', 'SL-03': 'zebrik', 'EX-07': 'tvary', 'EX-01': 'zmena', 'EX-02': 'zmena', 'EX-03': 'jmena', 'PL-11': 'pohled', 'PL-12': 'stavby', 'PL-16': 'krychle', 'RO-04': 'hrnky', 'SL-07': 'sifra', 'SL-06': 'cikcak', 'PL-08': 'sit', 'PL-18': 'had', 'RO-05': 'presyp', 'PL-10': 'deleni', 'EX-04': 'telefon', 'EX-05': 'nakup', 'EX-06': 'mozaika', 'PL-09': 'pocty', 'PL-15': 'soucty'}
+         'PA-07': 'podnos', 'PA-08': 'sumy', 'PL-14': 'pyramida', 'PL-13': 'trasa', 'PO-02': 'cisla', 'PA-04': 'mustek', 'PA-09': 'koliky', 'RO-03': 'stitky', 'SL-02': 'polevka', 'PL-04': 'terc', 'PL-05': 'balonky', 'PA-03': 'smajlici', 'RO-02': 'prelevani', 'PA-05': 'karty', 'PO-03': 'dilek', 'PL-17': 'pravidlo', 'PL-06': 'ulohy', 'PL-07': 'kostky', 'SL-03': 'zebrik', 'EX-07': 'tvary', 'EX-01': 'zmena', 'EX-02': 'zmena', 'EX-03': 'jmena', 'PL-11': 'pohled', 'PL-12': 'stavby', 'PL-16': 'krychle', 'RO-04': 'hrnky', 'SL-07': 'sifra', 'SL-06': 'cikcak', 'PL-08': 'sit', 'PL-18': 'had', 'RO-05': 'presyp', 'PL-10': 'deleni', 'EX-04': 'telefon', 'EX-05': 'nakup', 'EX-06': 'mozaika', 'PL-09': 'pocty', 'PL-15': 'soucty', 'SL-05': 'kruh', 'SL-08': 'sloupce'}
 new = [g for g in G if g['type'] != 'Rozšíření']
 ext = [g for g in G if g['type'] == 'Rozšíření']
 covered = [b for b in BOOK if b[3].startswith('hotovo')]
@@ -653,7 +653,7 @@ _b2x = [g['name'] for g in G if g['id'] in BUILT and g['prio'] == 'P2' and g['ty
 _all2 = len([g for g in G if g['prio'] == 'P2' and g['type'] != 'Rozšíření'])
 def _po(n):
     return 'je hotová 1 hra' if n == 1 else ('jsou hotové %d hry' % n if 2 <= n <= 4 else 'je hotových %d her' % n)
-_stav = 'Stav k 19. 11. 2026: z první vlny %s (%s)' % ('je hotových všech %d her' % len(_b1) if len(_b1) == len([g for g in G if g['prio'] == 'P1']) else _po(len(_b1)), ', '.join(_b1))
+_stav = 'Stav k 22. 11. 2026: z první vlny %s (%s)' % ('je hotových všech %d her' % len(_b1) if len(_b1) == len([g for g in G if g['prio'] == 'P1']) else _po(len(_b1)), ', '.join(_b1))
 if _b2:
     _stav += ', z druhé vlny %s (%s)' % ('je hotových všech %d her' % len(_b2) if len(_b2) == _all2 else _po(len(_b2)), ', '.join(_b2))
 if _b2x:
@@ -770,7 +770,7 @@ w('## Návrh postupu')
 w('')
 w('1. **První vlna:** %d her P1 a Hádanka dne se 30 hádankami. Zastávky 8–12 (Telč, Třeboň, Brno, Litomyšl, České Švýcarsko) dnes žádné nové hry nepřinášejí, takže každá dostane 2 hry z první vlny.' % len(by_prio('P1')))
 w('2. **Druhá vlna:** %d her P2, rozšíření EX-01 až EX-03 a EX-07 a Škola paměti. Hotové jsou: Podnos, Součty z paměti a Sčítací pyramida (Šumava a České Švýcarsko), Cesta podle šipek s Hledáním čísel (Kroměříž), Oslí můstek s Paměťovými kolíky (Pálava), Popletené štítky s Písmenkovou polévkou (Ještěd), Terč s Balonky (Ostrava), Smajlíci s Přeléváním (Karlštejn), Vynesené karty s Chybějícím dílkem (Hluboká), Najdi pravidlo se Slovními úlohami (Třebíč) a Stavba z kostek se Slovním žebříkem (Plzeň), tedy všech 19 nových her druhé vlny. Hotová jsou i rozšíření EX-01 a EX-02 (Co se změnilo: víc změn v tabulce tvarů a co přibylo), EX-03 (Jména a tváře: kreslené portréty, otázka na konci hry a volba s trikem) a EX-07 (najdi vetřelce v Otočených tvarech) a Škola paměti. Druhá vlna je tím celá hotová.' % len(by_prio('P2')))
-w('3. **Třetí vlna:** P3 podle toho, co se osvědčí při zkoušení se seniory. Hotové jsou Pohled z boku a Otočené stavby (PL-11, PL-12, zastávka Žďár nad Sázavou), postavené na kreslení kostek ze Stavby z kostek (PL-07), Skládání krychle s Třemi hrnky (PL-16, RO-04, zastávka Moravský kras) Tajná šifra se Slovním cikcakem (SL-07, SL-06, zastávka Kokořín) Číselná síť s Hadí cestou (PL-08, PL-18, zastávka Rožnov pod Radhoštěm) Přesýpací hodiny s Dělením tvaru (RO-05, PL-10, zastávka Kuks) a Křížové počty se Součtovými čtverci (PL-09, PL-15, zastávka Hradec Králové). Hotová jsou i rozšíření EX-04 až EX-06. Zbývají Slovní kruh, Posuvné sloupce, Křížovka s tajenkou a Mapa Česka, které potřebují větší slovník nebo mapu.')
+w('3. **Třetí vlna:** P3 podle toho, co se osvědčí při zkoušení se seniory. Hotové jsou Pohled z boku a Otočené stavby (PL-11, PL-12, zastávka Žďár nad Sázavou), postavené na kreslení kostek ze Stavby z kostek (PL-07), Skládání krychle s Třemi hrnky (PL-16, RO-04, zastávka Moravský kras) Tajná šifra se Slovním cikcakem (SL-07, SL-06, zastávka Kokořín) Číselná síť s Hadí cestou (PL-08, PL-18, zastávka Rožnov pod Radhoštěm) Přesýpací hodiny s Dělením tvaru (RO-05, PL-10, zastávka Kuks) Křížové počty se Součtovými čtverci (PL-09, PL-15, zastávka Hradec Králové) a Slovní kruh s Posuvnými sloupci (SL-05, SL-08, zastávka Trosky, slovník z Wikislovníku pod CC BY-SA 4.0). Hotová jsou i rozšíření EX-04 až EX-06. Zbývají Křížovka s tajenkou a Mapa Česka.')
 w('')
 w('## Obsah, který bude potřeba vytvořit')
 w('')

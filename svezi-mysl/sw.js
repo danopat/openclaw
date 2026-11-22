@@ -1,5 +1,5 @@
 /* Svěží mysl — offline režim. Při změně souborů zvyšte číslo verze. */
-const VERSION = 'svezi-mysl-v27';
+const VERSION = 'svezi-mysl-v28';
 const ASSETS = [
   './',
   'index.html',
@@ -18,6 +18,7 @@ const ASSETS = [
   'js/places.js',
   'js/content.js',
   'js/riddles.js',
+  'js/slova.js',
   'js/school.js',
   'js/kit.js',
   'js/fx.js',
@@ -83,6 +84,8 @@ const ASSETS = [
   'js/games/deleni.js',
   'js/games/pocty.js',
   'js/games/soucty.js',
+  'js/games/kruh.js',
+  'js/games/sloupce.js',
   'js/engine.js',
   'js/app.js',
   'js/screens/path.js',

@@ -27,4 +27,7 @@ Postup pro slovník:
 1. `curl -sL https://kaikki.org/dictionary/Czech/kaikki.org-dictionary-Czech.jsonl | python3 -I data/kaikki_filter.py > lemmas.tsv`
    (podstatná a přídavná jména, slovesa a příslovce o 3–9 písmenech; bez vulgárních, zastaralých, nářečních a slangových slov)
 2. `pip install --target pylib wordfreq` a `python3 -I data/freq.py pylib lemmas.tsv lemmas_freq.tsv` (přidá četnost)
-3. Výběr do her: četnost Zipf aspoň 3 (asi 8 900 slov). Ručně vyřadit neplnovýznamová slova označená jako jména (pro, bez, jak, jen, proti) a hovorové výrazy.
+3. `python3 -I data/slova_build.py lemmas_freq.tsv data/vyrazena.txt data/nevhodna.txt ../js/slova.js` sestaví slovník her:
+   běžná slova (Zipf aspoň 3, bez příslovcí a bez slov z `vyrazena.txt`: neplnovýznamových, hovorových, tvarů a citlivých),
+   další platná slova (uznají se, ale hra je sama nenabízí; bez slov z `nevhodna.txt`), základy Slovního kruhu
+   a sady Posuvných sloupců, ze kterých nejde složit žádné vyřazené ani nevhodné slovo.

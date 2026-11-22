@@ -1333,6 +1333,78 @@ players.soucty = async function (page) {
     await next(page, () => !document.querySelector('.soucty.is-done'));
   }
 };
+/* Slovní kruh: nejdřív krátké neplatné a vymyšlené slovo, nápověda, jedno slovo dvakrát; ve druhém kole „Nevím dál“ po prvním slově. */
+players.kruh = async function (page) {
+  let k = 0, round = 0;
+  for (let g = 0; g < 80; g++) {
+    const st = await next(page, () => (document.querySelector('.kruh:not(.is-done)') ? 'play' : document.querySelector('.kruh.is-done') && document.querySelector('.play-foot .btn-primary:not([disabled])') ? 'next' : false));
+    if (!st) return;
+    if (st === 'next') { round++; await page.locator('.play-foot .btn-primary').click(); await next(page, () => !document.querySelector('.kruh.is-done')); continue; }
+    const info = await page.evaluate(() => { const b = document.querySelector('.kruh'); const got = (b.dataset.found || '').split(' ').filter(Boolean); return { got: got, rest: b.dataset.sol.split(' ').filter((x) => got.indexOf(x) === -1) }; });
+    const tap = async (w) => {
+      for (const ch of w) {
+        const i = await page.$$eval('.kr-tile', (els, c) => els.findIndex((e) => !e.classList.contains('is-used') && e.dataset.ch === c), ch);
+        await page.locator('.kr-tile').nth(i).click();
+      }
+      await page.locator('.kr-actions .btn-primary').click();
+    };
+    if (k === 0) {
+      k++;
+      await page.locator('.kr-tile').nth(0).click();
+      await page.locator('.kr-tile').nth(1).click();
+      await page.locator('.kr-actions .btn-primary').click();
+      await page.waitForSelector('.play-status:has-text("aspoň 3 písmena")');
+      const fake = await page.$$eval('.kr-tile', (els) => els.slice(0, 3).map((e) => e.dataset.ch).join(''));
+      const known = await page.evaluate((w) => SM.slova.bezna.split(' ').concat(SM.slova.dalsi.split(' ')).indexOf(w) !== -1, fake);
+      if (!known) { await tap(fake); await page.waitForSelector('.play-status:has-text("nemáme")'); }
+      await page.locator('.kr-actions .btn', { hasText: 'Nápověda' }).click();
+      await page.waitForSelector('.kr-word .kr-ghost');
+      continue;
+    }
+    if (round === 1 && info.got.length === 1) { await page.locator('.kr-actions .btn', { hasText: 'Nevím dál' }).click(); continue; }
+    await tap(info.rest.sort((a, b) => a.length - b.length)[0]);
+    if (k === 1 && info.got.length === 0) {
+      k++;
+      await page.waitForFunction(() => (document.querySelector('.kruh').dataset.found || '') !== '');
+      await tap((await page.getAttribute('.kruh', 'data-found')).split(' ')[0]);
+      await page.waitForSelector('.play-status:has-text("už máte")');
+    }
+    await page.waitForTimeout(40);
+  }
+};
+/* Posuvné sloupce: nápověda, pak slova podle nápovědy a dat; jednou hledá slovo, které už má. */
+players.sloupce = async function (page) {
+  let k = 0;
+  for (let g = 0; g < 60; g++) {
+    const st = await next(page, () => (document.querySelector('.sloupce:not(.is-done)') ? 'play' : document.querySelector('.sloupce.is-done') && document.querySelector('.play-foot .btn-primary:not([disabled])') ? 'next' : false));
+    if (!st) return;
+    if (st === 'next') { await page.locator('.play-foot .btn-primary').click(); await next(page, () => !document.querySelector('.sloupce.is-done')); continue; }
+    if (k++ === 0) { await page.locator('.kr-actions .btn', { hasText: 'Nápověda' }).click(); await page.waitForSelector('.sl-cell.is-hint'); }
+    const plan = await page.evaluate(() => {
+      const got = (document.querySelector('.sloupce').dataset.found || '').split(' ');
+      const w = document.querySelector('.sl-board').dataset.sol.split(' ').find((x) => got.indexOf(x) === -1);
+      return Array.from(document.querySelectorAll('.sl-col')).map((c, i) => { const L = c.dataset.letters; return (L.indexOf(w[i]) - +c.dataset.off + L.length) % L.length; });
+    });
+    for (let i = 0; i < 5; i++) {
+      if (k === 1) { // první slovo klepáním přímo na písmena (když je písmeno vidět)
+        const cells = page.locator('.sl-col').nth(i).locator('.sl-cell');
+        const vis = await cells.count(), f = Math.floor((vis - 1) / 2), kk = (await page.getAttribute('.sl-col >> nth=' + i, 'data-letters')).length;
+        const d = plan[i] <= vis - 1 - f ? plan[i] : plan[i] - kk;
+        if (plan[i] && d >= -f && d <= vis - 1 - f) { if (await page.$('.sloupce.is-done')) break; await cells.nth(f + d).click(); continue; }
+      }
+      for (let t = 0; t < plan[i]; t++) {
+        if (await page.$('.sloupce.is-done')) break; // cestou se našla další slova a kolo skončilo
+        await page.locator('.sl-move[data-col="' + i + '"][data-dir="up"]').click();
+      }
+    }
+    if (k === 2 && !(await page.$('.sloupce.is-done'))) { // dolů a zpátky nahoru na stejné slovo: „už máte“
+      await page.locator('.sl-move[data-col="0"][data-dir="down"]').click();
+      if (!(await page.$('.sloupce.is-done'))) await page.locator('.sl-move[data-col="0"][data-dir="up"]').click(); // posun dolů mohl najít poslední slovo
+      await page.waitForSelector('.play-status:has-text("už máte"), .sloupce.is-done');
+    }
+    await page.waitForTimeout(40);
+  }
+};
 players.zebrik = async function (page) {
   let k = 0;
   for (let g = 0; g < 40; g++) {
@@ -1375,7 +1447,7 @@ players.koliky = async function (page) {
     await next(page, () => !document.querySelector('.choices:not(.is-locked)'));
   }
 };
-const NEW_GAMES = ['retez', 'vyhodne', 'hadani', 'rodina', 'kulicka', 'dvojice', 'byt', 'osmismerka', 'sudoku', 'podnos', 'sumy', 'pyramida', 'trasa', 'cisla', 'mustek', 'koliky', 'stitky', 'polevka', 'terc', 'balonky', 'smajlici', 'prelevani', 'karty', 'dilek', 'pravidlo', 'ulohy', 'kostky', 'zebrik', 'tvary', 'zmena', 'jmena', 'pohled', 'stavby', 'krychle', 'hrnky', 'sifra', 'cikcak', 'sit', 'had', 'presyp', 'deleni', 'telefon', 'nakup', 'mozaika', 'pocty', 'soucty'];
+const NEW_GAMES = ['retez', 'vyhodne', 'hadani', 'rodina', 'kulicka', 'dvojice', 'byt', 'osmismerka', 'sudoku', 'podnos', 'sumy', 'pyramida', 'trasa', 'cisla', 'mustek', 'koliky', 'stitky', 'polevka', 'terc', 'balonky', 'smajlici', 'prelevani', 'karty', 'dilek', 'pravidlo', 'ulohy', 'kostky', 'zebrik', 'tvary', 'zmena', 'jmena', 'pohled', 'stavby', 'krychle', 'hrnky', 'sifra', 'cikcak', 'sit', 'had', 'presyp', 'deleni', 'telefon', 'nakup', 'mozaika', 'pocty', 'soucty', 'kruh', 'sloupce'];
 
 async function mcq(page, answerFn) {
   for (let r = 0; r < 16; r++) {

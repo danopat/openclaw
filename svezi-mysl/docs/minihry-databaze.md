@@ -1,6 +1,6 @@
 # Databáze miniher: plán
 
-Stav k 19. 11. 2026: z první vlny je hotových všech 9 her (Kde co leží, Co k čemu patří, Kde je kulička?, Vyšší, nebo nižší?, Osmisměrka s tajenkou, Příbuzenstvo, Řetězové počty, Sudoku, Výhodný nákup), z druhé vlny je hotových všech 19 her (Smajlíci, Oslí můstek, Vynesené karty, Podnos, Součty z paměti, Paměťové kolíky, Hledání čísel, Chybějící dílek, Přelévání, Popletené štítky, Písmenková polévka, Slovní žebřík, Terč, Balonky, Slovní úlohy, Stavba z kostek, Cesta podle šipek, Sčítací pyramida, Najdi pravidlo) a 4 rozšíření (Co se změnilo: víc změn, Co se změnilo: co přibylo, Jména a tváře: portréty a vybavení později, Otočené tvary: najdi vetřelce), z třetí vlny je hotových 12 her (Tři hrnky: měnit, nebo ne?, Přesýpací hodiny, Slovní cikcak, Tajná šifra, Číselná síť, Křížové počty, Dělení tvaru, Pohled z boku, Otočené stavby, Součtové čtverce, Skládání krychle, Hadí cesta) a 3 rozšíření (Telefonní číslo: dlouhá čísla, Nákupní seznam: vybavení s kategoriemi, Mozaika: víc vzorů za sebou), ostatní je zatím plán. Zdrojem nápadů jsou jen vybrané nafocené strany knihy: str. 56–72 a 77 z kapitoly *Myšlenkové schopnosti* a str. 84–87 a 92–101 z kapitoly *Zkoušejte nové věci*, celkem 92 cvičení a tipů z 32 stran. Stejná data jsou i v tabulce [`minihry-databaze.csv`](minihry-databaze.csv) pro Excel, Numbers nebo Google Tabulky.
+Stav k 22. 11. 2026: z první vlny je hotových všech 9 her (Kde co leží, Co k čemu patří, Kde je kulička?, Vyšší, nebo nižší?, Osmisměrka s tajenkou, Příbuzenstvo, Řetězové počty, Sudoku, Výhodný nákup), z druhé vlny je hotových všech 19 her (Smajlíci, Oslí můstek, Vynesené karty, Podnos, Součty z paměti, Paměťové kolíky, Hledání čísel, Chybějící dílek, Přelévání, Popletené štítky, Písmenková polévka, Slovní žebřík, Terč, Balonky, Slovní úlohy, Stavba z kostek, Cesta podle šipek, Sčítací pyramida, Najdi pravidlo) a 4 rozšíření (Co se změnilo: víc změn, Co se změnilo: co přibylo, Jména a tváře: portréty a vybavení později, Otočené tvary: najdi vetřelce), z třetí vlny je hotových 14 her (Tři hrnky: měnit, nebo ne?, Přesýpací hodiny, Slovní kruh, Slovní cikcak, Tajná šifra, Posuvné sloupce, Číselná síť, Křížové počty, Dělení tvaru, Pohled z boku, Otočené stavby, Součtové čtverce, Skládání krychle, Hadí cesta) a 3 rozšíření (Telefonní číslo: dlouhá čísla, Nákupní seznam: vybavení s kategoriemi, Mozaika: víc vzorů za sebou), ostatní je zatím plán. Zdrojem nápadů jsou jen vybrané nafocené strany knihy: str. 56–72 a 77 z kapitoly *Myšlenkové schopnosti* a str. 84–87 a 92–101 z kapitoly *Zkoušejte nové věci*, celkem 92 cvičení a tipů z 32 stran. Stejná data jsou i v tabulce [`minihry-databaze.csv`](minihry-databaze.csv) pro Excel, Numbers nebo Google Tabulky.
 
 ## Shrnutí
 
@@ -67,10 +67,10 @@ Stav k 19. 11. 2026: z první vlny je hotových všech 9 her (Kde co leží, Co 
 | PA-06 | Mapa Česka | Paměť | Nová minihra | P3 | L | Nová | 59/12 |
 | RO-04 | Tři hrnky: měnit, nebo ne? (hotovo) | Rozhodování | Nová minihra | P3 | S | Nová (pokus, ne adaptivní hra) | 71/5 |
 | RO-05 | Přesýpací hodiny (hotovo) | Rozhodování | Nová minihra | P3 | M | Nová | 69/19 |
-| SL-05 | Slovní kruh | Slova | Nová minihra | P3 | L | Nová | 61/6 |
+| SL-05 | Slovní kruh (hotovo) | Slova | Nová minihra | P3 | L | Nová | 61/6 |
 | SL-06 | Slovní cikcak (hotovo) | Slova | Nová minihra | P3 | M | Nová | 60/1 |
 | SL-07 | Tajná šifra (hotovo) | Slova | Nová minihra | P3 | S | Nová | 60/3 |
-| SL-08 | Posuvné sloupce | Slova | Nová minihra | P3 | L | Nová | 61/7 |
+| SL-08 | Posuvné sloupce (hotovo) | Slova | Nová minihra | P3 | L | Nová | 61/7 |
 | SL-09 | Křížovka s tajenkou | Slova | Nová minihra | P3 | L | Nová | 95/R |
 | PL-08 | Číselná síť (hotovo) | Počty a logika | Nová minihra | P3 | M | Nová | 62/2 |
 | PL-09 | Křížové počty (hotovo) | Počty a logika | Nová minihra | P3 | L | Nová | 64/10 |
@@ -424,15 +424,15 @@ Stav k 19. 11. 2026: z první vlny je hotových všech 9 her (Kde co leží, Co 
 
 ### SL-05 Slovní kruh
 
-*Slova · Nová minihra · priorita P3 · pracnost L*
+*Slova · Nová minihra · priorita P3 · pracnost L* · **hotovo v aplikaci**
 
 - **Inspirace:** str. 61, č. 6 Slovní kruh
 - **Trénuje:** Slovní zásobu a pohotovost.
 - **Jak se hraje:** Písmena v kruhu. Klepáním skládat slova, cílem je najít daný počet.
-- **Obsah a data:** Pro každé zadání předpočítaný seznam platných slov. Velký slovník jen s ověřenou licencí.
-- **Úrovně:** Podle počtu písmen a cílového počtu slov.
-- **Hodnocení:** Nalezená slova.
-- **Krátká verze do lekce:** Cíl 5 slov.
+- **Obsah a data:** Slovník js/slova.js z Wikislovníku (kaikki.org) a četností wordfreq, obojí CC BY-SA 4.0: asi 5 400 běžných slov (cíle a nápovědy) a 9 400 dalších, která se jen uznají. Základy kruhu jsou běžná slova s dost podslovy, nevhodná slova se neuznají.
+- **Úrovně:** 1) 5 písmen, 3 slova. 2) 6 písmen, 4 slova. 3) 6 písmen, 5 slov. 4) 7 písmen, 6 slov. 5) 7 písmen, 8 slov. Dvě kola.
+- **Hodnocení:** Nalezená slova, odečet za nápovědu; zvlášť celé slovo z kruhu.
+- **Krátká verze do lekce:** Jedno kolo, 6 písmen, cíl 5 slov.
 - **Pozor u seniorů:** Frustrace, když hráč najde správné slovo, které v seznamu chybí. Předem říct, že platí jen základní tvary.
 
 ### SL-06 Slovní cikcak
@@ -467,16 +467,16 @@ Stav k 19. 11. 2026: z první vlny je hotových všech 9 her (Kde co leží, Co 
 
 ### SL-08 Posuvné sloupce
 
-*Slova · Nová minihra · priorita P3 · pracnost L*
+*Slova · Nová minihra · priorita P3 · pracnost L* · **hotovo v aplikaci**
 
 - **Inspirace:** str. 61, č. 7 Pět z pěti
 - **Trénuje:** Slovní zásobu a kombinování.
 - **Jak se hraje:** Pět sloupců s písmeny. Tlačítky se posouvají nahoru a dolů, v rámečku vznikají slova.
-- **Obsah a data:** Předpočítané sady se seznamem platných slov.
-- **Úrovně:** Podle počtu hledaných slov.
-- **Hodnocení:** Nalezená slova.
+- **Obsah a data:** 90 předpočítaných sad pěti sloupců (po 3, 4 nebo 5 písmenech) ze stejného slovníku; žádná sada nedovolí složit nevhodné slovo.
+- **Úrovně:** 1) 3 písmena ve sloupci, 4 slova. 2) 4 písmena, 5 slov. 3) 4 písmena, 6 slov. 4) 5 písmen, 7 slov. 5) 5 písmen, 8 slov.
+- **Hodnocení:** Nalezená slova, odečet za nápovědu.
 - **Krátká verze do lekce:** Cíl 3 slova.
-- **Pozor u seniorů:** Posun tlačítky, ne tažením.
+- **Pozor u seniorů:** Posun tlačítky, ne tažením. Klepnutí na písmeno ho posune do rámečku; na malé obrazovce jen tři řádky.
 
 ### SL-09 Křížovka s tajenkou
 
@@ -915,7 +915,7 @@ Stav k 19. 11. 2026: z první vlny je hotových všech 9 her (Kde co leží, Co 
 
 1. **První vlna:** 9 her P1 a Hádanka dne se 30 hádankami. Zastávky 8–12 (Telč, Třeboň, Brno, Litomyšl, České Švýcarsko) dnes žádné nové hry nepřinášejí, takže každá dostane 2 hry z první vlny.
 2. **Druhá vlna:** 19 her P2, rozšíření EX-01 až EX-03 a EX-07 a Škola paměti. Hotové jsou: Podnos, Součty z paměti a Sčítací pyramida (Šumava a České Švýcarsko), Cesta podle šipek s Hledáním čísel (Kroměříž), Oslí můstek s Paměťovými kolíky (Pálava), Popletené štítky s Písmenkovou polévkou (Ještěd), Terč s Balonky (Ostrava), Smajlíci s Přeléváním (Karlštejn), Vynesené karty s Chybějícím dílkem (Hluboká), Najdi pravidlo se Slovními úlohami (Třebíč) a Stavba z kostek se Slovním žebříkem (Plzeň), tedy všech 19 nových her druhé vlny. Hotová jsou i rozšíření EX-01 a EX-02 (Co se změnilo: víc změn v tabulce tvarů a co přibylo), EX-03 (Jména a tváře: kreslené portréty, otázka na konci hry a volba s trikem) a EX-07 (najdi vetřelce v Otočených tvarech) a Škola paměti. Druhá vlna je tím celá hotová.
-3. **Třetí vlna:** P3 podle toho, co se osvědčí při zkoušení se seniory. Hotové jsou Pohled z boku a Otočené stavby (PL-11, PL-12, zastávka Žďár nad Sázavou), postavené na kreslení kostek ze Stavby z kostek (PL-07), Skládání krychle s Třemi hrnky (PL-16, RO-04, zastávka Moravský kras) Tajná šifra se Slovním cikcakem (SL-07, SL-06, zastávka Kokořín) Číselná síť s Hadí cestou (PL-08, PL-18, zastávka Rožnov pod Radhoštěm) Přesýpací hodiny s Dělením tvaru (RO-05, PL-10, zastávka Kuks) a Křížové počty se Součtovými čtverci (PL-09, PL-15, zastávka Hradec Králové). Hotová jsou i rozšíření EX-04 až EX-06. Zbývají Slovní kruh, Posuvné sloupce, Křížovka s tajenkou a Mapa Česka, které potřebují větší slovník nebo mapu.
+3. **Třetí vlna:** P3 podle toho, co se osvědčí při zkoušení se seniory. Hotové jsou Pohled z boku a Otočené stavby (PL-11, PL-12, zastávka Žďár nad Sázavou), postavené na kreslení kostek ze Stavby z kostek (PL-07), Skládání krychle s Třemi hrnky (PL-16, RO-04, zastávka Moravský kras) Tajná šifra se Slovním cikcakem (SL-07, SL-06, zastávka Kokořín) Číselná síť s Hadí cestou (PL-08, PL-18, zastávka Rožnov pod Radhoštěm) Přesýpací hodiny s Dělením tvaru (RO-05, PL-10, zastávka Kuks) Křížové počty se Součtovými čtverci (PL-09, PL-15, zastávka Hradec Králové) a Slovní kruh s Posuvnými sloupci (SL-05, SL-08, zastávka Trosky, slovník z Wikislovníku pod CC BY-SA 4.0). Hotová jsou i rozšíření EX-04 až EX-06. Zbývají Křížovka s tajenkou a Mapa Česka.
 
 ## Obsah, který bude potřeba vytvořit
 

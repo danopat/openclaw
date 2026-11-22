@@ -409,6 +409,26 @@
         '<rect x="122" y="118" width="18" height="30" rx="9" fill="#7d8790"/>' +
         '<rect x="186" y="44" width="26" height="132" fill="#f2efe6"/><path d="M182 46h34l-6-12h-22z" fill="#5c6670"/><path d="M190 34l9-16 9 16z" fill="#5c6670"/>' +
         '<rect x="194" y="62" width="10" height="14" rx="5" fill="#7d8790"/><circle cx="199" cy="96" r="6" fill="#ffffff" stroke="#7d8790" stroke-width="2"/>';
+    },
+    trosky(id) {
+      // Trosky: zřícenina hradu na dvou čedičových vrcholech, štíhlá věž Panna a mohutná Baba.
+      const crown = (x, y, w) => {
+        let d = '';
+        for (let k = 0; k + 4 <= w; k += 7) d += 'M' + (x + k) + ' ' + y + 'v-5h4v5z';
+        return '<path d="' + d + '" fill="#cfc4ae"/>';
+      };
+      return sky(id, '#a9cfee', '#f3f7fa') +
+        '<path d="M0 120C60 104 120 112 170 106S270 98 320 110V200H0Z" fill="#a7bf8f"/>' +
+        '<path d="M90 162L104 112 116 84 128 72 142 72 150 90 158 126 166 162Z" fill="#5d5853"/>' +
+        '<path d="M172 162L184 126 194 106 214 100 228 110 238 134 248 162Z" fill="#686159"/>' +
+        '<path d="M146 98L198 108V120L150 112Z" fill="#b9ad97"/>' +
+        '<rect x="126" y="24" width="18" height="50" fill="#cfc4ae"/>' + crown(126, 24, 18) +
+        '<rect x="133" y="36" width="4" height="9" rx="2" fill="#5e574d"/><rect x="133" y="54" width="4" height="9" rx="2" fill="#5e574d"/>' +
+        '<rect x="196" y="58" width="32" height="46" fill="#cfc4ae"/>' + crown(196, 58, 32) +
+        '<rect x="209" y="70" width="6" height="10" rx="3" fill="#5e574d"/>' +
+        pines([[20, 160], [46, 166, 0.9], [74, 162], [262, 164, 0.9], [288, 158], [312, 166, 0.85]], '#3f6b45') +
+        '<path d="M0 176C70 166 150 172 220 170S300 172 320 170V200H0Z" fill="#7aa35f"/>' +
+        roundTrees([[96, 182, 12], [130, 188, 10], [168, 186, 11], [206, 184, 12], [242, 188, 10]], '#4f8a4a');
     }
   };
 
@@ -466,7 +486,9 @@
     { id: 'kuks', gen: 'Kuksu', name: 'Kuks', color: '#7a5a3a', intro: ['presyp', 'deleni'],
       fact: 'Barokní hospital v Kuksu nad Labem zdobí sochy Ctností a Neřestí od sochaře Matyáše Bernarda Brauna.' },
     { id: 'hradec', gen: 'Hradce Králové', name: 'Hradec Králové', color: '#8a4a32', intro: ['pocty', 'soucty'],
-      fact: 'Hradci Králové se pro jeho moderní stavby z doby první republiky říká „salon republiky“.' }
+      fact: 'Hradci Králové se pro jeho moderní stavby z doby první republiky říká „salon republiky“.' },
+    { id: 'trosky', gen: 'Trosek', name: 'Trosky', color: '#5b4f72', intro: ['kruh', 'sloupce'],
+      fact: 'Dvěma věžím zříceniny hradu Trosky se říká Baba a Panna.' }
   ];
 
   SM.places = {
