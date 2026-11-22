@@ -72,8 +72,8 @@ game(id='PA-06', name='Mapa Česka', domain='Paměť', type='Nová minihra', pri
      rel='Nová', insp=['59/12 Jižní Amerika'],
      trains='Paměť na místa, orientaci a všeobecný přehled.',
      how=['Učení: mapa s popisky.', 'Po zakrytí kvíz: zvýrazněné území → vybrat název, nebo název → klepnout na mapě.'],
-     content='Kraje a krajská města ČR, pohoří a řeky, sousední státy, později Evropa. Mapy zjednodušit do SVG. Ověřit licenci podkladů (Natural Earth je volné dílo, hranice krajů z otevřených dat ČÚZK).',
-     levels='4 → 6 → 9 → 14 území. Ze „vyber název“ na „najdi na mapě“.',
+     content='14 krajů ze zjednodušených hranic Natural Earth (volné dílo) v js/mapa.js a ručně doplněná krajská města. Pohoří, řeky, sousední státy a Evropa zatím ne.',
+     levels='1) 4 kraje, vybrat název ze 3. 2) 6 krajů ze 4. 3) 9 krajů, střídavě název a najít na mapě. 4) 14 krajů, najít na mapě. 5) Ve kterém kraji je krajské město.',
      score='Podíl správných odpovědí.',
      short='5 otázek.',
      caution='Malá území (Praha) zvětšit nebo jim dát větší plochu pro klepnutí.')
@@ -277,10 +277,10 @@ game(id='SL-09', name='Křížovka s tajenkou', domain='Slova', type='Nová mini
      how=['Malá křížovka s tajenkou. Klepnutím na otázku (legendu) se zvýrazní políčka slova.',
           'Slovo se skládá klepáním na velká písmena z nabídky jako v Přesmyčkách. Na nižších úrovních se vybírá celé slovo ze 3 možností.',
           'Vyluštěná tajenka (přísloví nebo zajímavost) se na konci ukáže velkým písmem.'],
-     content='Ručně psané otázky k běžným slovům a generátor rozložení mřížky, nebo hotové křížovky od autora na zakázku. Tajenky sdílet s Osmisměrkou.',
-     levels='1) 5 slov s nabídkou. 2) 8 slov s nabídkou. 3) Skládání z písmen s nápovědou délky. 4) Celá malá křížovka.',
-     score='Vyluštěná slova a použité nápovědy.',
-     short='1 mini křížovka (5 slov).',
+     content='Přes 200 vlastních legend k běžným slovům. Každý řádek je jedno slovo, jeho písmeno ve žlutém sloupci patří do tajenky; tajenky (přísloví a pochvaly) sdílí s Osmisměrkou v content.js.',
+     levels='1) 5–6 slov s nabídkou. 2) 7–8 slov s nabídkou. 3) 7–9 slov skládaných z písmen. 4) 9–11 slov z písmen, tři písmena navíc.',
+     score='Slova bez chyby; nápověda a druhý pokus snižují skóre. Tajenka se na konci ukáže velkým písmem.',
+     short='1 mini křížovka (5–6 slov).',
      caution='Na telefonu jen malé křížovky, větší na iPadu. Česká písmena s diakritikou přímo v nabídce, ne přes dlouhý stisk.')
 
 # ---------------------------------------------------------------- Počty a logika
@@ -629,7 +629,7 @@ def insp_short(lst):
 
 # Hry z plánu, které už jsou v aplikaci (ID v plánu → id hry v kódu).
 BUILT = {'PL-01': 'retez', 'PL-03': 'vyhodne', 'RO-01': 'hadani', 'SL-04': 'rodina', 'PO-01': 'kulicka', 'PA-02': 'dvojice', 'PA-01': 'byt', 'SL-01': 'osmismerka', 'PL-02': 'sudoku',
-         'PA-07': 'podnos', 'PA-08': 'sumy', 'PL-14': 'pyramida', 'PL-13': 'trasa', 'PO-02': 'cisla', 'PA-04': 'mustek', 'PA-09': 'koliky', 'RO-03': 'stitky', 'SL-02': 'polevka', 'PL-04': 'terc', 'PL-05': 'balonky', 'PA-03': 'smajlici', 'RO-02': 'prelevani', 'PA-05': 'karty', 'PO-03': 'dilek', 'PL-17': 'pravidlo', 'PL-06': 'ulohy', 'PL-07': 'kostky', 'SL-03': 'zebrik', 'EX-07': 'tvary', 'EX-01': 'zmena', 'EX-02': 'zmena', 'EX-03': 'jmena', 'PL-11': 'pohled', 'PL-12': 'stavby', 'PL-16': 'krychle', 'RO-04': 'hrnky', 'SL-07': 'sifra', 'SL-06': 'cikcak', 'PL-08': 'sit', 'PL-18': 'had', 'RO-05': 'presyp', 'PL-10': 'deleni', 'EX-04': 'telefon', 'EX-05': 'nakup', 'EX-06': 'mozaika', 'PL-09': 'pocty', 'PL-15': 'soucty', 'SL-05': 'kruh', 'SL-08': 'sloupce'}
+         'PA-07': 'podnos', 'PA-08': 'sumy', 'PL-14': 'pyramida', 'PL-13': 'trasa', 'PO-02': 'cisla', 'PA-04': 'mustek', 'PA-09': 'koliky', 'RO-03': 'stitky', 'SL-02': 'polevka', 'PL-04': 'terc', 'PL-05': 'balonky', 'PA-03': 'smajlici', 'RO-02': 'prelevani', 'PA-05': 'karty', 'PO-03': 'dilek', 'PL-17': 'pravidlo', 'PL-06': 'ulohy', 'PL-07': 'kostky', 'SL-03': 'zebrik', 'EX-07': 'tvary', 'EX-01': 'zmena', 'EX-02': 'zmena', 'EX-03': 'jmena', 'PL-11': 'pohled', 'PL-12': 'stavby', 'PL-16': 'krychle', 'RO-04': 'hrnky', 'SL-07': 'sifra', 'SL-06': 'cikcak', 'PL-08': 'sit', 'PL-18': 'had', 'RO-05': 'presyp', 'PL-10': 'deleni', 'EX-04': 'telefon', 'EX-05': 'nakup', 'EX-06': 'mozaika', 'PL-09': 'pocty', 'PL-15': 'soucty', 'SL-05': 'kruh', 'SL-08': 'sloupce', 'SL-09': 'krizovka', 'PA-06': 'mapa'}
 new = [g for g in G if g['type'] != 'Rozšíření']
 ext = [g for g in G if g['type'] == 'Rozšíření']
 covered = [b for b in BOOK if b[3].startswith('hotovo')]
@@ -660,11 +660,13 @@ if _b2x:
     _stav += ' a %d %s (%s)' % (len(_b2x), 'rozšíření', ', '.join(_b2x))
 _b3 = [g['name'] for g in G if g['id'] in BUILT and g['prio'] == 'P3' and g['type'] != 'Rozšíření']
 _b3x = [g['name'] for g in G if g['id'] in BUILT and g['prio'] == 'P3' and g['type'] == 'Rozšíření']
+_all3 = len([g for g in G if g['prio'] == 'P3' and g['type'] != 'Rozšíření'])
 if _b3:
-    _stav += ', z třetí vlny %s (%s)' % (_po(len(_b3)), ', '.join(_b3))
+    _stav += ', z třetí vlny %s (%s)' % ('je hotových všech %d her' % len(_b3) if len(_b3) == _all3 else _po(len(_b3)), ', '.join(_b3))
 if _b3x:
     _stav += ' a %d %s (%s)' % (len(_b3x), 'rozšíření', ', '.join(_b3x))
-w(_stav + ', ostatní je zatím plán. Zdrojem' + ' nápadů jsou jen vybrané nafocené strany knihy: str. 56–72 a 77 z kapitoly *Myšlenkové schopnosti* a str. 84–87 a 92–101 z kapitoly *Zkoušejte nové věci*, celkem %d cvičení a tipů z %d stran. Stejná data jsou i v tabulce [`minihry-databaze.csv`](minihry-databaze.csv) pro Excel, Numbers nebo Google Tabulky.' % (len(BOOK), len(pages)))
+_vse = len([g for g in G if g['id'] in BUILT]) == len(G)
+w(_stav + ('. Hotové jsou tedy všechny plánované hry a rozšíření. Zdrojem' if _vse else ', ostatní je zatím plán. Zdrojem') + ' nápadů jsou jen vybrané nafocené strany knihy: str. 56–72 a 77 z kapitoly *Myšlenkové schopnosti* a str. 84–87 a 92–101 z kapitoly *Zkoušejte nové věci*, celkem %d cvičení a tipů z %d stran. Stejná data jsou i v tabulce [`minihry-databaze.csv`](minihry-databaze.csv) pro Excel, Numbers nebo Google Tabulky.' % (len(BOOK), len(pages)))
 w('')
 w('## Shrnutí')
 w('')
@@ -770,7 +772,7 @@ w('## Návrh postupu')
 w('')
 w('1. **První vlna:** %d her P1 a Hádanka dne se 30 hádankami. Zastávky 8–12 (Telč, Třeboň, Brno, Litomyšl, České Švýcarsko) dnes žádné nové hry nepřinášejí, takže každá dostane 2 hry z první vlny.' % len(by_prio('P1')))
 w('2. **Druhá vlna:** %d her P2, rozšíření EX-01 až EX-03 a EX-07 a Škola paměti. Hotové jsou: Podnos, Součty z paměti a Sčítací pyramida (Šumava a České Švýcarsko), Cesta podle šipek s Hledáním čísel (Kroměříž), Oslí můstek s Paměťovými kolíky (Pálava), Popletené štítky s Písmenkovou polévkou (Ještěd), Terč s Balonky (Ostrava), Smajlíci s Přeléváním (Karlštejn), Vynesené karty s Chybějícím dílkem (Hluboká), Najdi pravidlo se Slovními úlohami (Třebíč) a Stavba z kostek se Slovním žebříkem (Plzeň), tedy všech 19 nových her druhé vlny. Hotová jsou i rozšíření EX-01 a EX-02 (Co se změnilo: víc změn v tabulce tvarů a co přibylo), EX-03 (Jména a tváře: kreslené portréty, otázka na konci hry a volba s trikem) a EX-07 (najdi vetřelce v Otočených tvarech) a Škola paměti. Druhá vlna je tím celá hotová.' % len(by_prio('P2')))
-w('3. **Třetí vlna:** P3 podle toho, co se osvědčí při zkoušení se seniory. Hotové jsou Pohled z boku a Otočené stavby (PL-11, PL-12, zastávka Žďár nad Sázavou), postavené na kreslení kostek ze Stavby z kostek (PL-07), Skládání krychle s Třemi hrnky (PL-16, RO-04, zastávka Moravský kras) Tajná šifra se Slovním cikcakem (SL-07, SL-06, zastávka Kokořín) Číselná síť s Hadí cestou (PL-08, PL-18, zastávka Rožnov pod Radhoštěm) Přesýpací hodiny s Dělením tvaru (RO-05, PL-10, zastávka Kuks) Křížové počty se Součtovými čtverci (PL-09, PL-15, zastávka Hradec Králové) a Slovní kruh s Posuvnými sloupci (SL-05, SL-08, zastávka Trosky, slovník z Wikislovníku pod CC BY-SA 4.0). Hotová jsou i rozšíření EX-04 až EX-06. Zbývají Křížovka s tajenkou a Mapa Česka.')
+w('3. **Třetí vlna:** P3 podle toho, co se osvědčí při zkoušení se seniory. Hotové jsou Pohled z boku a Otočené stavby (PL-11, PL-12, zastávka Žďár nad Sázavou), postavené na kreslení kostek ze Stavby z kostek (PL-07), Skládání krychle s Třemi hrnky (PL-16, RO-04, zastávka Moravský kras) Tajná šifra se Slovním cikcakem (SL-07, SL-06, zastávka Kokořín) Číselná síť s Hadí cestou (PL-08, PL-18, zastávka Rožnov pod Radhoštěm) Přesýpací hodiny s Dělením tvaru (RO-05, PL-10, zastávka Kuks) Křížové počty se Součtovými čtverci (PL-09, PL-15, zastávka Hradec Králové) Slovní kruh s Posuvnými sloupci (SL-05, SL-08, zastávka Trosky, slovník z Wikislovníku pod CC BY-SA 4.0) a Křížovka s tajenkou s Mapou Česka (SL-09, PA-06, zastávka Říp, hranice krajů z Natural Earth). Hotová jsou i rozšíření EX-04 až EX-06, takže je celá třetí vlna hotová.')
 w('')
 w('## Obsah, který bude potřeba vytvořit')
 w('')

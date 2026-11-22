@@ -429,6 +429,19 @@
         pines([[20, 160], [46, 166, 0.9], [74, 162], [262, 164, 0.9], [288, 158], [312, 166, 0.85]], '#3f6b45') +
         '<path d="M0 176C70 166 150 172 220 170S300 172 320 170V200H0Z" fill="#7aa35f"/>' +
         roundTrees([[96, 182, 12], [130, 188, 10], [168, 186, 11], [206, 184, 12], [242, 188, 10]], '#4f8a4a');
+    },
+    rip(id) {
+      // Říp: osamělá zalesněná hora nad rovinou Polabí, na vrcholu románská rotunda svatého Jiří.
+      let rows = '';
+      for (let y = 150; y < 200; y += 12) rows += '<path d="M0 ' + y + 'C80 ' + (y - 4) + ' 240 ' + (y - 4) + ' 320 ' + y + '" stroke="#c9b26a" stroke-width="3" fill="none" opacity=".5"/>';
+      return sky(id, '#a7cfee', '#f4f7fa') +
+        '<path d="M0 146C80 140 240 140 320 146V200H0Z" fill="#d9c47a"/>' + rows +
+        '<path d="M40 150C90 136 110 70 160 62S236 128 288 150Z" fill="#4f7d45"/>' +
+        '<path d="M70 146C112 126 128 84 160 78" stroke="#3f6b38" stroke-width="5" fill="none" opacity=".5"/>' +
+        '<rect x="152" y="48" width="24" height="18" fill="#e8e0cf"/><path d="M150 49Q164 30 178 49z" fill="#8a4b36"/>' +
+        '<rect x="140" y="36" width="11" height="30" fill="#e3dac6"/><path d="M138 37l7.5-12 7.5 12z" fill="#7a4230"/>' +
+        '<rect x="143" y="44" width="5" height="8" rx="2.5" fill="#6f665a"/><rect x="161" y="54" width="6" height="12" rx="3" fill="#6f665a"/>' +
+        roundTrees([[24, 158, 9], [300, 160, 10]], '#5a8c4c');
     }
   };
 
@@ -488,7 +501,9 @@
     { id: 'hradec', gen: 'Hradce Králové', name: 'Hradec Králové', color: '#8a4a32', intro: ['pocty', 'soucty'],
       fact: 'Hradci Králové se pro jeho moderní stavby z doby první republiky říká „salon republiky“.' },
     { id: 'trosky', gen: 'Trosek', name: 'Trosky', color: '#5b4f72', intro: ['kruh', 'sloupce'],
-      fact: 'Dvěma věžím zříceniny hradu Trosky se říká Baba a Panna.' }
+      fact: 'Dvěma věžím zříceniny hradu Trosky se říká Baba a Panna.' },
+    { id: 'rip', gen: 'Řípu', name: 'Říp', color: '#4f6d3a', intro: ['krizovka', 'mapa'],
+      fact: 'Podle staré pověsti z hory Říp shlédl praotec Čech zemi, ve které se jeho lid usadil.' }
   ];
 
   SM.places = {

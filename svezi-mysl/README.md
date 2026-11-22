@@ -12,9 +12,9 @@ Navrženo pro starší uživatele:
 
 ## Jak aplikace motivuje (ve stylu Duolinga)
 
-- **Cesta po Česku**: hlavní obrazovka je cesta přes 28 zastávek (Praha, Karlovy Vary, Český Krumlov, Kutná Hora, Olomouc, Krkonoše, Lednice, Telč, Třeboň, Brno, Litomyšl, České Švýcarsko, Šumava, Kroměříž, Pálava, Ještěd, Ostrava, Karlštejn, Hluboká, Třebíč, Plzeň, Žďár nad Sázavou, Moravský kras, Kokořín, Rožnov pod Radhoštěm, Kuks, Hradec Králové, Trosky). Každá zastávka má 4 lekce, truhlu s odměnou a závěrečnou lekci.
+- **Cesta po Česku**: hlavní obrazovka je cesta přes 29 zastávek (Praha, Karlovy Vary, Český Krumlov, Kutná Hora, Olomouc, Krkonoše, Lednice, Telč, Třeboň, Brno, Litomyšl, České Švýcarsko, Šumava, Kroměříž, Pálava, Ještěd, Ostrava, Karlštejn, Hluboká, Třebíč, Plzeň, Žďár nad Sázavou, Moravský kras, Kokořín, Rožnov pod Radhoštěm, Kuks, Hradec Králové, Trosky, Říp). Každá zastávka má 4 lekce, truhlu s odměnou a závěrečnou lekci.
 - **Lekce**: tři krátké minihry za sebou (asi 5 minut), závěrečná lekce zastávky má čtyři. Mezi hrami je mezivýsledek a pravidla další hry, na konci souhrn s body.
-- **Postupné odemykání**: prvních 7 zastávek přináší vždy 3 až 4 nové hry, další zastávky po dvou (České Švýcarsko Sudoku a Sčítací pyramidu, Šumava Podnos a Součty z paměti), Kroměříž Cestu podle šipek a Hledání čísel, Pálava Oslí můstek a Paměťové kolíky, Ještěd Popletené štítky a Písmenkovou polévku, Ostrava Terč a Balonky, Karlštejn Smajlíky a Přelévání, Hluboká Vynesené karty a Chybějící dílek, Třebíč Najdi pravidlo a Slovní úlohy, Plzeň Stavbu z kostek a Slovní žebřík, Žďár nad Sázavou Pohled z boku a Otočené stavby, Moravský kras Skládání krychle a Tři hrnky, Kokořín Tajnou šifru a Slovní cikcak, Rožnov pod Radhoštěm Číselnou síť a Hadí cestu, Kuks Přesýpací hodiny a Dělení tvaru, Hradec Králové Křížové počty a Součtové čtverce, Trosky Slovní kruh a Posuvné sloupce. Seniora tak hned na začátku nezahltí 64 her. Zamčenou hru jde v kartě Hry odemknout i hned.
+- **Postupné odemykání**: prvních 7 zastávek přináší vždy 3 až 4 nové hry, další zastávky po dvou (České Švýcarsko Sudoku a Sčítací pyramidu, Šumava Podnos a Součty z paměti), Kroměříž Cestu podle šipek a Hledání čísel, Pálava Oslí můstek a Paměťové kolíky, Ještěd Popletené štítky a Písmenkovou polévku, Ostrava Terč a Balonky, Karlštejn Smajlíky a Přelévání, Hluboká Vynesené karty a Chybějící dílek, Třebíč Najdi pravidlo a Slovní úlohy, Plzeň Stavbu z kostek a Slovní žebřík, Žďár nad Sázavou Pohled z boku a Otočené stavby, Moravský kras Skládání krychle a Tři hrnky, Kokořín Tajnou šifru a Slovní cikcak, Rožnov pod Radhoštěm Číselnou síť a Hadí cestu, Kuks Přesýpací hodiny a Dělení tvaru, Hradec Králové Křížové počty a Součtové čtverce, Trosky Slovní kruh a Posuvné sloupce, Říp Křížovku s tajenkou a Mapu Česka. Seniora tak hned na začátku nezahltí 66 her. Zamčenou hru jde v kartě Hry odemknout i hned.
 - **Body a denní cíl**: 5 až 10 bodů za hru podle výkonu, 5 za dokončenou lekci, 5 za lekci bez chyby, 15 za truhlu. Denní cíl si hráč vybere: 20, 40 nebo 60 bodů (asi 5, 10 nebo 15 minut).
 - **Série dní** s **ohníčkem** a **záchranným dnem**: za každých 7 dní v řadě přibude záchranný den (nejvýš 2), který podrží sérii, když jeden den vynecháte. Žádné „životy“ ani tresty za chyby.
 - **Sbírka**: za každou zastávku sběratelská **pohlednice** („Pozdrav z Prahy“) s ilustrací a zajímavostí o místě, za vytrvalost a pokroky **odznaky** v několika stupních (Vytrvalost, Splněný cíl, Píle, Cestovatel, Bez chyby, Všestrannost, Ranní ptáče, Rekordy, Luštitel, Mistr paměti).
@@ -26,7 +26,7 @@ Navrženo pro starší uživatele:
 
 Žebříčky s cizími lidmi záměrně chybí: bez serveru by byly falešné a pro seniory spíš stresují.
 
-## Hry (64)
+## Hry (66)
 
 | Oblast | Hra | Co trénuje | Výzkumný vzor |
 |---|---|---|---|
@@ -45,6 +45,7 @@ Navrženo pro starší uživatele:
 | Paměť | Smajlíci | zrakovou paměť, spojení „co“ a „kde“ | paměť na objekt a místo (kreslené výrazy obličejů) |
 | Paměť | Oslí můstek | paměťovou techniku pomocného slova a věty | mnemotechniky (akronym, akrostich) |
 | Paměť | Paměťové kolíky | zapamatování pořadí pomocí kolíků | metoda kolíků (peg system) |
+| Paměť | Mapa Česka | paměť na místa a orientaci | kraje a krajská města na mapě: vybrat název, nebo najít na mapě |
 | Postřeh | Bleskový pohled | rychlost vnímání, periferní pozornost | Useful Field of View (UFOV) |
 | Postřeh | Jeden je jiný | zrakové vyhledávání | vizuální vyhledávání |
 | Postřeh | Kolik jich je | rychlé vnímání množství | odhad počtu (subitizing) |
@@ -72,6 +73,7 @@ Navrženo pro starší uživatele:
 | Slova | Slovní cikcak | slovní zásobu a práci s písmeny | řetěz slov, kde další začíná posledními dvěma písmeny předchozího |
 | Slova | Slovní kruh | slovní zásobu a pohotovost | skládání kratších slov z písmen jednoho slova (slovník z Wikislovníku) |
 | Slova | Posuvné sloupce | slovní zásobu a kombinování | posouvání pěti sloupců písmen, až v rámečku vznikne slovo o pěti písmenech |
+| Slova | Křížovka s tajenkou | vybavování slov podle významu | křížovka s tajenkou ve sloupci, slova z nabídky nebo z písmen (vlastní legendy) |
 | Počty a logika | Hodiny | orientaci v čase | čtení ručičkových hodin |
 | Počty a logika | Placení | počítání s penězi v korunách | běžné denní činnosti (IADL) |
 | Počty a logika | Co bude dál | logické uvažování | doplňování řad |
@@ -168,13 +170,14 @@ js/places.js          zastávky cesty, nové hry v nich a ilustrace pohlednic
 js/content.js         obsah slovních her (přísloví, protiklady, přesmyčky, kategorie, jména, příbuzní)
 js/riddles.js         hádanky pro Hádanku dne
 js/slova.js           slovník pro Slovní kruh a Posuvné sloupce (z Wikislovníku, CC BY-SA 4.0)
+js/mapa.js            kraje pro Mapu Česka (zjednodušené hranice z Natural Earth)
 js/school.js          lekce Školy paměti (triky, příklady, otázky)
 js/kit.js             společné prvky miniher (výběr odpovědi, číselná klávesnice)
 js/fx.js              konfety a napočítávání čísel
 js/engine.js          motivace: body, denní cíl, série, záchranné dny, odznaky, sestavení lekcí (i podle oblíbenosti her)
 js/app.js             kostra: navigace, spodní lišta, dialogy, běh hry
 js/screens/*.js       cesta, lekce a oslavy, karta Hry, sbírka, pokrok, nastavení a první spuštění
-js/games/*.js         jednotlivé minihry (64)
+js/games/*.js         jednotlivé minihry (66)
 tests/e2e.cjs         automatický test v Playwrightu
 tools/                vývojové skripty a příprava dat (viz tools/README.md)
 ```
@@ -223,15 +226,15 @@ SM.registerGame({
 
 **Osobní údaje:** výsledky zůstávají v zařízení a nic se neodesílá, takže aplikace žádné osobní údaje nezpracovává na serveru. Pokud přibude synchronizace nebo sdílení s rodinou, výsledky kognitivních testů se mohou považovat za údaje o zdraví (zvláštní kategorie podle GDPR). Písmo je uložené přímo v aplikaci, ne načítané z Google Fonts (srov. rozsudek LG München z ledna 2022).
 
-**Zdroje dat:** slovník Slovního kruhu a Posuvných sloupců (`js/slova.js`) vychází z Wikislovníku (cs.wiktionary.org) zpracovaného projektem kaikki.org (Wiktextract) a z četností slov knihovny wordfreq. Obojí je pod licencí CC BY-SA 4.0, pod stejnou licencí je šířen i tento výběr slov. Postup přípravy je v [`tools/README.md`](tools/README.md).
+**Zdroje dat:** slovník Slovního kruhu a Posuvných sloupců (`js/slova.js`) vychází z Wikislovníku (cs.wiktionary.org) zpracovaného projektem kaikki.org (Wiktextract) a z četností slov knihovny wordfreq. Obojí je pod licencí CC BY-SA 4.0, pod stejnou licencí je šířen i tento výběr slov. Hranice krajů v Mapě Česka (`js/mapa.js`) jsou zjednodušené z Natural Earth (volné dílo), polohy krajských měst jsou doplněné ručně. Postup přípravy je v [`tools/README.md`](tools/README.md).
 
 ## Možné další kroky
 
-Z první vlny je hotových všech 9 her: Řetězové počty, Výhodný nákup, Vyšší, nebo nižší?, Příbuzenstvo, Kde je kulička?, Co k čemu patří, Kde co leží, Osmisměrka a Sudoku. Hotová je i Hádanka dne. Z druhé vlny jsou hotové Podnos, Součty z paměti, Sčítací pyramida, Cesta podle šipek, Hledání čísel, Oslí můstek, Paměťové kolíky, Popletené štítky, Písmenková polévka, Terč, Balonky, Smajlíci, Přelévání, Vynesené karty, Chybějící dílek, Najdi pravidlo, Slovní úlohy, Stavba z kostek a Slovní žebřík, tedy všech 19 nových her druhé vlny. Hotová jsou i rozšíření druhé vlny (Co se změnilo: co přibylo a víc změn najednou; Jména a tváře: kreslené portréty, otázka na konci hry a volba s trikem; Otočené tvary: najdi vetřelce) a Škola paměti, takže druhá vlna je celá hotová. Ze třetí vlny jsou hotové Pohled z boku a Otočené stavby (zastávka Žďár nad Sázavou; kreslí stavby stejným kódem jako Stavba z kostek) Skládání krychle s Třemi hrnky (Moravský kras) Tajná šifra se Slovním cikcakem (Kokořín) Číselná síť s Hadí cestou (Rožnov pod Radhoštěm) Přesýpací hodiny s Dělením tvaru (Kuks) Křížové počty se Součtovými čtverci (Hradec Králové) a Slovní kruh s Posuvnými sloupci (Trosky). Hotová jsou i rozšíření Telefonního čísla, Nákupního seznamu a Mozaiky (EX-04 až EX-06). Podrobný plán dalších miniher (44 nových her, 7 rozšíření, Hádanka dne a Škola paměti) je v [`docs/minihry-databaze.md`](docs/minihry-databaze.md), tabulka v [`docs/minihry-databaze.csv`](docs/minihry-databaze.csv).
+Z první vlny je hotových všech 9 her: Řetězové počty, Výhodný nákup, Vyšší, nebo nižší?, Příbuzenstvo, Kde je kulička?, Co k čemu patří, Kde co leží, Osmisměrka a Sudoku. Hotová je i Hádanka dne. Z druhé vlny jsou hotové Podnos, Součty z paměti, Sčítací pyramida, Cesta podle šipek, Hledání čísel, Oslí můstek, Paměťové kolíky, Popletené štítky, Písmenková polévka, Terč, Balonky, Smajlíci, Přelévání, Vynesené karty, Chybějící dílek, Najdi pravidlo, Slovní úlohy, Stavba z kostek a Slovní žebřík, tedy všech 19 nových her druhé vlny. Hotová jsou i rozšíření druhé vlny (Co se změnilo: co přibylo a víc změn najednou; Jména a tváře: kreslené portréty, otázka na konci hry a volba s trikem; Otočené tvary: najdi vetřelce) a Škola paměti, takže druhá vlna je celá hotová. Ze třetí vlny jsou hotové Pohled z boku a Otočené stavby (zastávka Žďár nad Sázavou; kreslí stavby stejným kódem jako Stavba z kostek) Skládání krychle s Třemi hrnky (Moravský kras) Tajná šifra se Slovním cikcakem (Kokořín) Číselná síť s Hadí cestou (Rožnov pod Radhoštěm) Přesýpací hodiny s Dělením tvaru (Kuks) Křížové počty se Součtovými čtverci (Hradec Králové), Slovní kruh s Posuvnými sloupci (Trosky) a Křížovka s tajenkou s Mapou Česka (Říp), takže je hotová celá třetí vlna. Hotová jsou i rozšíření Telefonního čísla, Nákupního seznamu a Mozaiky (EX-04 až EX-06). Podrobný plán dalších miniher (44 nových her, 7 rozšíření, Hádanka dne a Škola paměti) je v [`docs/minihry-databaze.md`](docs/minihry-databaze.md), tabulka v [`docs/minihry-databaze.csv`](docs/minihry-databaze.csv).
 
 1. **Vyzkoušet s 5 až 8 seniory** různého věku. Sledovat, jestli rozumí pokynům, jak zvládají dotyk a co je frustruje. Doladit úroveň 1 všech her.
 2. **Denní připomínka**: v Capacitoru jako lokální notifikace, na webu jako Web Push (iOS 16.4+, jen pro aplikaci na ploše).
-3. **Další hry a obsah**: krátké příběhy s otázkami (vybavování), orientace v kalendáři a na mapě, hudební paměť, víc přísloví a slov. Další zastávky cesty (např. Pálava, Ještěd, Ostrava) s novými pohlednicemi.
+3. **Další hry a obsah**: krátké příběhy s otázkami (vybavování), orientace v kalendáři, sousední státy a řeky na Mapě Česka, hudební paměť, víc přísloví a slov. Další zastávky cesty (např. Pálava, Ještěd, Ostrava) s novými pohlednicemi.
 4. **Rodinné výzvy místo žebříčků**: společný týdenní cíl s vnoučaty nebo partnerem (vyžaduje server).
 5. **Pohyb a společnost** podle FINGER: tip na procházku nebo cvičení dne, společné hraní s vnoučaty.
 6. **Přístupnost**: projít s VoiceOverem, alternativa Barev a slov pro barvoslepé.

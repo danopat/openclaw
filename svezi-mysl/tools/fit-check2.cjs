@@ -82,7 +82,9 @@ const srv = http.createServer((req, res) => {
             if (vessel) return { key: 'vessel', hidden: hidden, kind: 'vessel', overflowX: document.documentElement.scrollWidth > innerWidth + 1 };
             const soup = document.querySelector('.soup-l:not([disabled]):not(.is-gone)') && !document.querySelector('.soup-pick') ? 'soup' : null;
             if (jar || soup) return { key: (ask ? ask.dataset.ask : '') + (soup ? 'soup' : ''), hidden: hidden, kind: jar || soup, overflowX: document.documentElement.scrollWidth > innerWidth + 1 };
-            const words = document.querySelector('.kruh:not(.is-done)') ? 'kruh' : document.querySelector('.sloupce:not(.is-done)') ? 'sloupce' : null;
+            const words = document.querySelector('.kruh:not(.is-done)') ? 'kruh' : document.querySelector('.sloupce:not(.is-done)') ? 'sloupce' :
+              document.querySelector('.krizovka[data-mode="tiles"] .kz-taj[hidden]') && document.querySelector('.kz-tile:not([disabled])') ? 'kztiles' :
+              document.querySelector('.mapa[data-wait="1"]') ? 'mptap' : null;
             if (words) return { key: words, hidden: hidden, kind: words, overflowX: document.documentElement.scrollWidth > innerWidth + 1 };
             const town = document.querySelector('.trasa[data-ask="tap"] .town:not(.is-locked) .town-cell.is-place') ? 'town' : document.querySelector('.trasa[data-ask="build"] .town:not(.is-locked)') ? 'build' : null;
             return { key: key, hidden: hidden, kind: town ? town : choice ? 'choice' : kp && !document.querySelector('.pyr') ? 'kp' : num ? 'num' : pyr ? 'pyr' : pick || sumy || (prim ? 'next' : nxt && !document.querySelector('.pyr') ? 'next' : 'wait'), overflowX: document.documentElement.scrollWidth > innerWidth + 1 };
@@ -153,6 +155,21 @@ const srv = http.createServer((req, res) => {
               await page.locator('.kr-tile').nth(i).click();
             }
             await page.locator('.kr-actions .btn-primary').click();
+            await page.waitForTimeout(80);
+          } else if (st.kind === 'kztiles') {
+            const rest = await page.evaluate(() => {
+              const b = document.querySelector('.krizovka'); const now = b.dataset.now; const w = b.dataset.rows.split(' ')[now];
+              const typed = Array.from(document.querySelectorAll('.kz-cell[data-row="' + now + '"]')).map((e) => e.textContent).join('');
+              return Array.from(w).slice(Array.from(typed).length);
+            });
+            for (const ch of rest) {
+              const i = await page.$$eval('.kz-tile', (els, c) => els.findIndex((e) => !e.disabled && e.dataset.ch === c), ch);
+              if (i === -1) break;
+              await page.locator('.kz-tile').nth(i).click();
+            }
+            await page.waitForTimeout(80);
+          } else if (st.kind === 'mptap') {
+            await page.evaluate(() => { const t = document.querySelector('.mapa').dataset.target; document.querySelector('.mp-kraj[data-id="' + t + '"]').dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, pointerType: 'touch' })); });
             await page.waitForTimeout(80);
           } else if (st.kind === 'sloupce') {
             const plan = await page.evaluate(() => {

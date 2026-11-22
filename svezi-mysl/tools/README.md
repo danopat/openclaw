@@ -22,6 +22,9 @@ Stažené soubory se do repozitáře neukládají. Hry dostanou jen odvozený v�
 | [wordfreq](https://pypi.org/project/wordfreq/) | data CC BY-SA 4.0 | četnost slov (Zipf) |
 | [Natural Earth](https://www.naturalearthdata.com) 1:10m, `naciscdn.org/naturalearth/10m/…` | volné dílo | kraje (`admin_1_states_provinces`), řeky (`rivers_lake_centerlines`), státy (`admin_0_countries`) |
 
+Postup pro mapu: `python3 -I data/mapa_build.py ne_10m_admin_1_states_provinces.geojson ../js/mapa.js`
+(14 krajů, promítnutí a zjednodušení hranic, díra pro Prahu ve Středočeském kraji, ručně doplněná krajská města).
+
 Postup pro slovník:
 
 1. `curl -sL https://kaikki.org/dictionary/Czech/kaikki.org-dictionary-Czech.jsonl | python3 -I data/kaikki_filter.py > lemmas.tsv`

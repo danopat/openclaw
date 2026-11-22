@@ -1405,6 +1405,83 @@ players.sloupce = async function (page) {
     await page.waitForTimeout(40);
   }
 };
+/* Křížovka: nejdřív přepnutí na poslední řádek; v nabídce jednou špatně, u písmen jednou nápověda a jednou špatné pořadí. */
+players.krizovka = async function (page) {
+  let k = 0;
+  for (let g = 0; g < 120; g++) {
+    const st = await next(page, () => {
+      const b = document.querySelector('.krizovka');
+      if (!b) return false;
+      if (document.querySelector('.kz-taj:not([hidden])')) return document.querySelector('.play-foot .btn-primary:not([disabled])') ? 'next' : false;
+      if (b.dataset.mode === 'pick') return document.querySelector('.choices:not(.is-locked) .choice') ? 'pick' : false;
+      return document.querySelector('.kz-tile:not([disabled])') ? 'tiles' : false;
+    });
+    if (!st) return;
+    if (st === 'next') { await page.locator('.play-foot .btn-primary').click(); await page.waitForTimeout(60); continue; }
+    const rows = (await page.getAttribute('.krizovka', 'data-rows')).split(' ');
+    const now = +(await page.getAttribute('.krizovka', 'data-now'));
+    const w = rows[now];
+    if (k === 0) {
+      k++;
+      await page.locator('.kz-num[data-row="' + (rows.length - 1) + '"]').click();
+      await page.waitForFunction((n) => document.querySelector('.krizovka').dataset.now === String(n), rows.length - 1);
+      continue;
+    }
+    if (st === 'pick') {
+      if (k++ === 1) await page.locator('.choices:not(.is-locked) .choice').filter({ hasNotText: new RegExp('^' + esc(w) + '$') }).first().click();
+      else await page.locator('.choices:not(.is-locked) .choice', { hasText: new RegExp('^' + esc(w) + '$') }).click();
+      await next(page, () => !document.querySelector('.choices:not(.is-locked)'));
+      continue;
+    }
+    if (k === 1) { k++; await page.locator('.kz-tools .btn', { hasText: 'Nápověda' }).click(); }
+    const typed = await page.$$eval('.kz-cell[data-row="' + now + '"]', (els) => els.map((e) => e.textContent).join(''));
+    let rest = Array.from(w).slice(Array.from(typed).length);
+    if (k === 2 && rest.length > 1 && rest.slice().reverse().join('') !== rest.join('')) { k++; rest = rest.reverse(); }
+    for (const ch of rest) {
+      const i = await page.$$eval('.kz-tile', (els, c) => els.findIndex((e) => !e.disabled && e.dataset.ch === c), ch);
+      if (i === -1) break;
+      await page.locator('.kz-tile').nth(i).click();
+    }
+    await page.waitForTimeout(80);
+  }
+};
+/* Mapa Česka: při prohlížení „Další kraj“ a klepnutí na kraj; v otázkách jednou špatně. */
+players.mapa = async function (page) {
+  let k = 0;
+  const hit = (id) => page.evaluate((x) => { const el = document.querySelector('.mp-kraj[data-id="' + x + '"]'); el.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, pointerType: 'touch' })); }, id);
+  for (let g = 0; g < 40; g++) {
+    const st = await next(page, () => {
+      const b = document.querySelector('.mapa');
+      if (!b) return false;
+      if (b.dataset.ask === 'study') return document.querySelector('.play-foot .btn-primary:not([disabled])') ? 'study' : false;
+      if (b.dataset.ask === 'name') return document.querySelector('.choices:not(.is-locked)') ? 'name' : false;
+      return b.dataset.wait === '1' ? 'tap' : false;
+    });
+    if (!st) return;
+    if (st === 'study') {
+      await page.getByRole('button', { name: 'Další kraj' }).click();
+      await page.getByRole('button', { name: 'Další kraj' }).click();
+      await hit(await page.evaluate(() => SM.mapa.kraje[0].id === 'praha' ? 'jihocesky' : SM.mapa.kraje[0].id));
+      await page.waitForSelector('.mp-name:not(.is-empty)');
+      await page.getByRole('button', { name: 'Mám zapamatováno' }).click();
+      await next(page, () => document.querySelector('.mapa').dataset.ask !== 'study');
+      continue;
+    }
+    const target = await page.getAttribute('.mapa', 'data-target');
+    if (st === 'name') {
+      const name = await page.evaluate((t) => SM.mapa.kraje.find((x) => x.id === t).name.replace(' kraj', '').replace('Kraj ', ''), target);
+      if (k++ === 1) await page.locator('.choices:not(.is-locked) .choice').filter({ hasNotText: new RegExp('^' + esc(name) + '$') }).first().click();
+      else await page.locator('.choices:not(.is-locked) .choice', { hasText: new RegExp('^' + esc(name) + '$') }).click();
+      await next(page, () => !document.querySelector('.choices:not(.is-locked)'));
+      continue;
+    }
+    if (k++ === 1) {
+      const other = await page.evaluate((t) => Array.from(document.querySelectorAll('.mp-kraj:not(.is-off)')).map((e) => e.dataset.id).find((x) => x !== t), target);
+      await hit(other);
+    } else await hit(target);
+    await next(page, () => document.querySelector('.mapa').dataset.wait !== '1');
+  }
+};
 players.zebrik = async function (page) {
   let k = 0;
   for (let g = 0; g < 40; g++) {
@@ -1447,7 +1524,7 @@ players.koliky = async function (page) {
     await next(page, () => !document.querySelector('.choices:not(.is-locked)'));
   }
 };
-const NEW_GAMES = ['retez', 'vyhodne', 'hadani', 'rodina', 'kulicka', 'dvojice', 'byt', 'osmismerka', 'sudoku', 'podnos', 'sumy', 'pyramida', 'trasa', 'cisla', 'mustek', 'koliky', 'stitky', 'polevka', 'terc', 'balonky', 'smajlici', 'prelevani', 'karty', 'dilek', 'pravidlo', 'ulohy', 'kostky', 'zebrik', 'tvary', 'zmena', 'jmena', 'pohled', 'stavby', 'krychle', 'hrnky', 'sifra', 'cikcak', 'sit', 'had', 'presyp', 'deleni', 'telefon', 'nakup', 'mozaika', 'pocty', 'soucty', 'kruh', 'sloupce'];
+const NEW_GAMES = ['retez', 'vyhodne', 'hadani', 'rodina', 'kulicka', 'dvojice', 'byt', 'osmismerka', 'sudoku', 'podnos', 'sumy', 'pyramida', 'trasa', 'cisla', 'mustek', 'koliky', 'stitky', 'polevka', 'terc', 'balonky', 'smajlici', 'prelevani', 'karty', 'dilek', 'pravidlo', 'ulohy', 'kostky', 'zebrik', 'tvary', 'zmena', 'jmena', 'pohled', 'stavby', 'krychle', 'hrnky', 'sifra', 'cikcak', 'sit', 'had', 'presyp', 'deleni', 'telefon', 'nakup', 'mozaika', 'pocty', 'soucty', 'kruh', 'sloupce', 'krizovka', 'mapa'];
 
 async function mcq(page, answerFn) {
   for (let r = 0; r < 16; r++) {

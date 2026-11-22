@@ -2197,6 +2197,45 @@ button.room { cursor: pointer; touch-action: manipulation; }
 .sl-cell.is-frame { background: #f6e3a1; box-shadow: inset 0 0 0 3px #b8892a; color: #2b2417; font-weight: 800; }
 .sl-cell.is-hit { background: var(--ok-soft); box-shadow: inset 0 0 0 3px var(--ok); color: var(--ok); }
 @media (prefers-reduced-motion: reduce) { .kr-tile { transition: none; } }
+/* Křížovka s tajenkou */
+.krizovka { gap: 0.6rem; }
+.krizovka [hidden] { display: none !important; }
+.kz-grid { display: grid; grid-auto-rows: var(--kc); gap: 3px; justify-content: center; align-items: center; }
+.kz-num { height: 100%; padding: 0 0.35rem 0 0; border: 0; background: none; color: var(--ink-2); font-size: min(var(--fs-s), calc(var(--kc) * 0.6)); font-weight: 700; text-align: right; cursor: pointer; }
+.kz-cell { display: grid; place-items: center; width: var(--kc); height: var(--kc); padding: 0; border: 0; border-radius: 5px; background: var(--surface); box-shadow: inset 0 0 0 2px var(--line); color: var(--ink); font-family: var(--font-num); font-size: calc(var(--kc) * 0.58); font-weight: 800; cursor: pointer; }
+.kz-cell.is-taj { background: #f6e3a1; box-shadow: inset 0 0 0 2px #b8892a; color: #2b2417; }
+.kz-cell.is-now, .kz-cell.is-taj.is-now { box-shadow: inset 0 0 0 3px #2c69d6; }
+.kz-cell.is-done { cursor: default; }
+.kz-grid.is-solved .kz-cell.is-taj { background: #f2c94c; }
+.kz-taj { margin: 0; padding: 0.3rem 1rem; border-radius: 12px; background: #f6e3a1; color: #2b2417; font-size: var(--fs-2xl); font-weight: 800; line-height: 1.25; text-align: center; }
+.kz-answer { display: grid; gap: 0.5rem; width: 100%; max-width: 30rem; }
+.play-foot > .kz-answer { flex: 1 1 100%; }
+.kz-tiles { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.4rem; }
+.kz-tile { min-width: min(3rem, 13vw); min-height: min(3rem, 13vw); padding: 0 0.3rem; background: var(--surface); color: var(--ink); box-shadow: inset 0 0 0 2px var(--line); font-family: var(--font-num); font-size: var(--fs-xl); }
+.play-foot .kz-tile { flex: 0 0 auto; max-width: none; }
+.kz-tile:disabled { opacity: 0.35; }
+.kz-tools { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem; }
+.kz-tools .btn { max-width: none; }
+.choices.kz-opts { gap: 0.45rem; }
+.choices.kz-opts .choice { min-height: 2.9rem; padding-block: 0.25rem; font-family: var(--font-num); font-size: var(--fs-l); letter-spacing: 0.06em; }
+/* Mapa Česka */
+.mp-map { flex: none; max-width: 100%; }
+.mp-svg { display: block; width: 100%; height: auto; overflow: visible; touch-action: none; }
+.mp-kraj { stroke: #5b5348; stroke-width: 0.9; stroke-linejoin: round; cursor: pointer; transition: fill 0.2s; }
+.mp-kraj.is-off { fill: var(--surface-2); stroke: #9a9284; cursor: default; }
+.mp-kraj.is-sel { fill: #2c69d6 !important; }
+.mp-kraj.is-ok { fill: #3f9a4a !important; }
+.mp-kraj.is-bad { fill: #d0533f !important; }
+.mp-praha { fill: transparent; stroke: #5b5348; stroke-width: 0.9; stroke-dasharray: 3 2; pointer-events: all; cursor: pointer; }
+.mp-praha.is-sel { stroke: #2c69d6; stroke-width: 2.5; stroke-dasharray: none; }
+.mp-praha.is-ok { stroke: #3f9a4a; stroke-width: 2.5; stroke-dasharray: none; }
+.mp-praha.is-bad { stroke: #d0533f; stroke-width: 2.5; stroke-dasharray: none; }
+.mp-city circle { fill: #ffffff; stroke: #1d1d1d; stroke-width: 2; }
+.mp-name { min-height: 1.35em; margin: 0; font-size: var(--fs-l); font-weight: 800; line-height: 1.35; text-align: center; }
+.mp-name.is-empty { color: var(--ink-2); font-size: var(--fs-m); font-weight: 400; }
+.mapa [hidden] { display: none !important; }
+.choices.mp-opts .choice { font-size: var(--fs-m); }
+@media (prefers-reduced-motion: reduce) { .mp-kraj { transition: none; } }
 
 /* ---------- Slovní žebřík ---------- */
 .rungs { display: grid; justify-items: center; gap: 0.55rem; padding: 0.4rem 1.2rem; border-left: 5px solid var(--ink-2); border-right: 5px solid var(--ink-2); border-radius: 6px; }

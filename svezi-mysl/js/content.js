@@ -221,5 +221,16 @@
     }
   };
 
-  SM.content = { PROVERBS, OPPOSITES, ANAGRAMS, ODD, FACES, NAMES, JOBS, KIN, FAMILY };
+  /* Tajenky (přísloví a pochvaly) pro Osmisměrku a Křížovku s tajenkou. */
+  const TAJENKY = ['Ráno moudřejší večera.', 'Bez práce nejsou koláče.', 'Kdo hledá, najde.', 'Trpělivost růže přináší.', 'Čistota půl zdraví.',
+    'Lepší pozdě než nikdy.', 'Ruka ruku myje.', 'Všeho moc škodí.', 'Mráz kopřivu nespálí.', 'Dvakrát měř, jednou řež.',
+    'Hlad je nejlepší kuchař.', 'Lež má krátké nohy.', 'Vrána k vráně sedá.', 'Zvyk je železná košile.', 'Pýcha předchází pád.',
+    'Tichá voda břehy mele.', 'Jablko nepadá daleko od stromu.', 'Opakování matka moudrosti.', 'Nechval dne před večerem.',
+    'Sejde z očí, sejde z mysli.', 'Kdo si hraje, nezlobí.', 'Pomalu, ale jistě.', 'Výborně!', 'Dobrá práce!', 'Jen tak dál!',
+    'Krásný den!', 'Hezký den!', 'Skvělá paměť!', 'Bystrá hlava!', 'Máte oko jako rys!', 'Zlaté ručičky!', 'Dobrou chuť!',
+    'Hurá, hotovo!', 'Paměť slouží!', 'Kdo dřív přijde, ten dřív mele.', 'Komu se nelení, tomu se zelení.', 'Ranní ptáče dál doskáče.',
+    'Darovanému koni na zuby nehleď.', 'Kde se dva perou, třetí se směje.', 'Mluviti stříbro, mlčeti zlato.', 'Na každém šprochu pravdy trochu.',
+    'Bravo!', 'Sláva!', 'Pěkně!', 'Skvěle!', 'Paráda!', 'Výtečně!', 'Šikovně!', 'Na zdraví!', 'Dobrou noc!', 'Velmi dobře!'];
+
+  SM.content = { TAJENKY, PROVERBS, OPPOSITES, ANAGRAMS, ODD, FACES, NAMES, JOBS, KIN, FAMILY };
 })();
