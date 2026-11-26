@@ -29,20 +29,16 @@ které BaseLinker neumí. Poběží na naší VPS, správu má na starosti Claud
   Potřeba: vlastní aplikace na apps.developer.allegro.pl (vyžaduje dvoufázové přihlášení).
   Ověřit: zda je GLS v `GET /order/carriers`.
   Zdroje: <https://developer.allegro.pl/about>, <https://developer.allegro.pl/tutorials/jak-obslugiwac-zamowienia-GRaj0qyvwtR>
-- **Alza Marketplace:** API existuje (Swagger, v2 s changelogem z 03/2026, např.
-  `GET /orders`, `GET /orders/unshipped`). Přístupové údaje: Supplier ID, Branch ID,
-  Secret Key (záložka „API a komunikace“ v Alza Trade). **Proveditelné, ale potřebujeme dokumentaci.**
-  Dokumentace: <https://trade-api-docs.alza.cz/>, <https://www.alza.cz/alzatrade-api>,
-  <https://www.alza.cz/servisni-portal-api> (Servisní portál, nejspíš reklamace; neověřeno).
-  Alza automatické stahování blokuje (HTTP 403), proto je potřeba stránky uložit ručně
-  z prohlížeče do `docs/alza/` (OpenAPI/Swagger JSON, jinak PDF).
-  Zdroj: <https://base.com/cs-CZ/blog/pripojeni-integrace-alza-trade-do-baselinker/>
+- **Alza:** objednávky jdou přes **Trade API** (dříve Dropshipment). Alza volá náš server
+  (nová objednávka, potvrzení, zrušení) a my voláme Alzu (sklad a ceny, zásilky, stavy).
+  Potřebujeme veřejný HTTPS endpoint na VPS. **Proveditelné**, testovací prostředí existuje.
+  Podrobnosti v [`docs/alza/README.md`](docs/alza/README.md).
+- **Alza–DPD:** nejspíš jde o režim dopravy „Buyer“ v Trade API, kdy štítky vytvoří Alza
+  na svou smlouvu. Samostatná integrace DPD by pak nebyla potřeba.
 - **GLS (CZ):** MyGLS API, SOAP služba `ParcelService` na `api.mygls.cz` s veřejnou
   dokumentací. Metody mimo jiné `PrintLabels`, `GetPrintedLabels`, `GetParcelStatuses`,
   `DeleteLabels`. Přístup řeší GLS CZ (it@gls-czech.com). **Proveditelné.**
   Zdroj: <https://api.mygls.cz/index_en.html>
-- **Alza–DPD:** neověřeno. Zjistit, jestli štítky DPD pro objednávky z Alzy jdou přes
-  Alzu, nebo přes vlastní smlouvu s DPD.
 
 ## Napojení na BaseLinker
 
@@ -65,8 +61,9 @@ Stažená data se ukládají do `data/`, která je v `.gitignore`.
 ## Otevřené otázky
 
 - Které automatizace BaseLinkeru chybí (= první úkoly fáze 1)?
-- Jak fungují štítky Alza–DPD?
-- Dokumentace Alza API uložená do `docs/alza/` (automaticky se stáhnout nedá).
+- Potvrdit, že „Alza–DPD“ = režim Buyer (štítky z Alzy), a jestli GLS používáme i pro Alzu.
+- Vyřizujeme reklamace z Alzy jako servis (Servisní portál API)?
+- Repo `danopat/openclaw` je veřejné, takže kód a data náhrady patří do soukromého repa.
 - Objem objednávek za měsíc (kvůli srovnání nákladů).
 - Nasazení na VPS: návrh je, že GitHub Actions nasadí kód po pushi, takže Claude
   nepotřebuje přímý SSH přístup.
