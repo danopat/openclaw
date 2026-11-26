@@ -31,9 +31,12 @@ které BaseLinker neumí. Poběží na naší VPS, správu má na starosti Claud
   Zdroje: <https://developer.allegro.pl/about>, <https://developer.allegro.pl/tutorials/jak-obslugiwac-zamowienia-GRaj0qyvwtR>
 - **Alza Marketplace:** API existuje (Swagger, v2 s changelogem z 03/2026, např.
   `GET /orders`, `GET /orders/unshipped`). Přístupové údaje: Supplier ID, Branch ID,
-  Secret Key (záložka „API a komunikace“ v Alza Trade). Dokumentace je za přihlášením,
-  proto ji zatím neznáme celou. **Proveditelné, ale potřebujeme dokumentaci.**
-  Zdroje: <https://www.alza.cz/alzatrade-api>, <https://base.com/cs-CZ/blog/pripojeni-integrace-alza-trade-do-baselinker/>
+  Secret Key (záložka „API a komunikace“ v Alza Trade). **Proveditelné, ale potřebujeme dokumentaci.**
+  Dokumentace: <https://trade-api-docs.alza.cz/>, <https://www.alza.cz/alzatrade-api>,
+  <https://www.alza.cz/servisni-portal-api> (Servisní portál, nejspíš reklamace; neověřeno).
+  Alza automatické stahování blokuje (HTTP 403), proto je potřeba stránky uložit ručně
+  z prohlížeče do `docs/alza/` (OpenAPI/Swagger JSON, jinak PDF).
+  Zdroj: <https://base.com/cs-CZ/blog/pripojeni-integrace-alza-trade-do-baselinker/>
 - **GLS (CZ):** MyGLS API, SOAP služba `ParcelService` na `api.mygls.cz` s veřejnou
   dokumentací. Metody mimo jiné `PrintLabels`, `GetPrintedLabels`, `GetParcelStatuses`,
   `DeleteLabels`. Přístup řeší GLS CZ (it@gls-czech.com). **Proveditelné.**
@@ -63,7 +66,7 @@ Stažená data se ukládají do `data/`, která je v `.gitignore`.
 
 - Které automatizace BaseLinkeru chybí (= první úkoly fáze 1)?
 - Jak fungují štítky Alza–DPD?
-- Přístup k dokumentaci Alza API (Swagger za přihlášením).
+- Dokumentace Alza API uložená do `docs/alza/` (automaticky se stáhnout nedá).
 - Objem objednávek za měsíc (kvůli srovnání nákladů).
 - Nasazení na VPS: návrh je, že GitHub Actions nasadí kód po pushi, takže Claude
   nepotřebuje přímý SSH přístup.
