@@ -38,9 +38,7 @@ které BaseLinker neumí. Poběží na naší VPS, správu má na starosti Claud
 - **Alza–DPD:** potvrzeno, že vlastní smlouvu s DPD nemáme. Odpovídá to režimu dopravy
   „Buyer“ v Trade API, kdy štítky vytvoří Alza přes *Create shipment*. Samostatná
   integrace DPD není potřeba.
-- **Alza Servisní portál (reklamace):** zatím ho nepoužíváme, ale hodil by se.
-  BaseLinker ho neumí, takže je to kandidát na automatizaci navíc. Podmínkou je, že nás
-  Alza zařadí jako autorizovaný servis a pošle přihlašovací údaje.
+- **Alza Servisní portál (reklamace):** rozhodnuto 2026-11-27, že ho neřešíme.
 - **GLS (CZ):** MyGLS API, SOAP služba `ParcelService` na `api.mygls.cz` s veřejnou
   dokumentací. Metody mimo jiné `PrintLabels`, `GetPrintedLabels`, `GetParcelStatuses`,
   `DeleteLabels`. Přístup řeší GLS CZ (it@gls-czech.com). **Proveditelné.**
@@ -67,7 +65,6 @@ Stažená data se ukládají do `data/`, která je v `.gitignore`.
 ## Otevřené otázky
 
 - Které automatizace BaseLinkeru chybí (= první úkoly fáze 1)?
-- Servisní portál Alzy: zjistit u Alzy podmínky pro autorizovaný servis.
 - Repo `danopat/openclaw` je veřejné, takže kód a data náhrady patří do soukromého repa.
 - Objem objednávek za měsíc (kvůli srovnání nákladů).
 - Nasazení na VPS: návrh je, že GitHub Actions nasadí kód po pushi, takže Claude
